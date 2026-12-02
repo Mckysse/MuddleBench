@@ -1,0 +1,85 @@
+models:
+  my-agent-api:
+    served_name: gpt-4o-mini
+    base_url_env: AGENT_BASE_URL
+    base_url_default: https://api.openai.com/v1
+    api_key_env: AGENT_API_KEY
+    family: openai
+    tool_safe: true
+    max_concurrency: 16
+    sampling_default:
+      temperature: 0.0
+      max_tokens: 4096
+
+  my-local-vllm:
+    served_name: Qwen/Qwen3-8B
+    base_url_env: VLLM_BASE_URL
+    base_url_default: http://127.0.0.1:8000/v1
+    api_key_env: VLLM_API_KEY
+    api_key_default: YOUR_LOCAL_API_KEY
+    family: qwen
+    tool_safe: false
+    max_concurrency: 32
+    sampling_default:
+      temperature: 0.0
+      max_tokens: 4096
+    thinking:
+      default: "off"
+      "off":
+        chat_template_kwargs:
+          enable_thinking: false
+      "on":
+        chat_template_kwargs:
+          enable_thinking: true
+        sampling:
+          temperature: 0.6
+          top_p: 0.95
+          max_tokens: 16384
+
+  judge-primary-1:
+    served_name: gpt-4o-mini
+    base_url_env: JUDGE_BASE_URL
+    base_url_default: https://api.openai.com/v1
+    api_key_env: JUDGE_API_KEY
+    family: judge_a
+    max_concurrency: 16
+    sampling_default:
+      temperature: 0.0
+      top_p: 1.0
+      max_tokens: 4096
+
+  judge-primary-2:
+    served_name: claude-3-5-haiku-latest
+    base_url_env: JUDGE2_BASE_URL
+    base_url_default: https://api.openai.com/v1
+    api_key_env: JUDGE2_API_KEY
+    family: judge_b
+    max_concurrency: 16
+    sampling_default:
+      temperature: 0.0
+      top_p: 1.0
+      max_tokens: 4096
+
+  judge-arbiter:
+    served_name: Qwen/Qwen3-32B
+    base_url_env: ARBITER_BASE_URL
+    base_url_default: http://127.0.0.1:8001/v1
+    api_key_env: ARBITER_API_KEY
+    api_key_default: YOUR_LOCAL_API_KEY
+    family: judge_c
+    max_concurrency: 16
+    sampling_default:
+      temperature: 0.0
+      top_p: 1.0
+      max_tokens: 8192
+
+  simulator-llm:
+    served_name: gpt-4o-mini
+    base_url_env: SIM_BASE_URL
+    base_url_default: https://api.openai.com/v1
+    api_key_env: SIM_API_KEY
+    family: simulator
+    max_concurrency: 16
+    sampling_default:
+      temperature: 0.0
+      max_tokens: 1024

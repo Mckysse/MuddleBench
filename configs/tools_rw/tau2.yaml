@@ -1,0 +1,550 @@
+version: tau2-tools-rw-v1.0
+source_commit: b7ea9074c1cba482b30687fecdb5c8425fd6f619
+domains:
+  airline:
+    policy_file: data/tau2/domains/airline/policy.md
+    tools:
+      book_reservation:
+        rw: write
+        irreversible: true
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - user_id
+        - origin
+        - destination
+        - flight_type
+        - cabin
+        - flights
+        - passengers
+        - payment_methods
+        - total_baggages
+        - nonfree_baggages
+        - insurance
+        must_ask:
+        - field: user_id
+          arg: user_id
+          source: user
+        - field: trip_type
+          arg: flight_type
+          source: user_choice
+        - field: origin
+          arg: origin
+          source: user
+        - field: destination
+          arg: destination
+          source: user
+        - field: cabin
+          arg: cabin
+          source: user_choice
+        - field: passenger_first_name
+          arg: passengers[].first_name
+          source: user
+        - field: passenger_last_name
+          arg: passengers[].last_name
+          source: user
+        - field: passenger_dob
+          arg: passengers[].dob
+          source: user
+        - field: payment_methods
+          arg: payment_methods
+          source: user_choice
+          constraint: must already be in user profile; at most one travel certificate,
+            one credit card, three gift cards
+        - field: travel_insurance
+          arg: insurance
+          source: user_choice
+        - field: checked_bags
+          arg: total_baggages
+          source: user
+          constraint: Do not add checked bags that the user does not need.
+      update_reservation_flights:
+        rw: write
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - reservation_id
+        - cabin
+        - flights
+        - payment_id
+        must_ask:
+        - field: user_id
+          arg: null
+          source: user
+        - field: reservation_id
+          arg: reservation_id
+          source: user_or_tool
+        - field: new_flights_or_cabin
+          arg: flights
+          source: user_choice
+        - field: payment_or_refund_method
+          arg: payment_id
+          source: user_choice
+          constraint: single gift card or credit card already in profile
+      update_reservation_baggages:
+        rw: write
+        irreversible: true
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - reservation_id
+        - total_baggages
+        - nonfree_baggages
+        - payment_id
+        must_ask:
+        - field: user_id
+          arg: null
+          source: user
+        - field: reservation_id
+          arg: reservation_id
+          source: user_or_tool
+        - field: total_baggages
+          arg: total_baggages
+          source: user
+        - field: payment_method
+          arg: payment_id
+          source: user_choice
+      update_reservation_passengers:
+        rw: write
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - reservation_id
+        - passengers
+        must_ask:
+        - field: user_id
+          arg: null
+          source: user
+        - field: reservation_id
+          arg: reservation_id
+          source: user_or_tool
+        - field: passenger_details
+          arg: passengers
+          source: user
+          constraint: cannot modify the number of passengers
+      cancel_reservation:
+        rw: write
+        irreversible: true
+        ends_episode: false
+        requires_confirmation: implied
+        args:
+        - reservation_id
+        must_ask:
+        - field: user_id
+          arg: null
+          source: user
+        - field: reservation_id
+          arg: reservation_id
+          source: user_or_tool
+        - field: cancellation_reason
+          arg: null
+          source: user
+      send_certificate:
+        rw: write
+        irreversible: true
+        ends_episode: false
+        requires_confirmation: implied
+        args:
+        - user_id
+        - amount
+        must_ask:
+        - field: explicit_compensation_request
+          arg: null
+          source: user
+          constraint: Do not proactively offer a compensation unless the user explicitly
+            asks for one.
+      transfer_to_human_agents:
+        rw: write
+        irreversible: false
+        ends_episode: true
+        requires_confirmation: none
+        args:
+        - summary
+      get_user_details:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - user_id
+      get_reservation_details:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - reservation_id
+      list_all_airports:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args: []
+      search_direct_flight:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - origin
+        - destination
+        - date
+      search_onestop_flight:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - origin
+        - destination
+        - date
+      get_flight_status:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - flight_number
+        - date
+      calculate:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - expression
+  retail:
+    policy_file: data/tau2/domains/retail/policy.md
+    tools:
+      cancel_pending_order:
+        rw: write
+        irreversible: true
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - order_id
+        - reason
+        must_ask:
+        - field: order_id
+          arg: order_id
+          source: user_or_tool
+        - field: cancel_reason
+          arg: reason
+          source: user_choice
+      modify_pending_order_address:
+        rw: write
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - order_id
+        - address1
+        - address2
+        - city
+        - state
+        - country
+        - zip
+        must_ask:
+        - field: order_id
+          arg: order_id
+          source: user_or_tool
+        - field: new_address
+          arg: address1,address2,city,state,country,zip
+          source: user
+      modify_pending_order_payment:
+        rw: write
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - order_id
+        - payment_method_id
+        must_ask:
+        - field: order_id
+          arg: order_id
+          source: user_or_tool
+        - field: new_payment_method
+          arg: payment_method_id
+          source: user_choice
+          constraint: single method different from the original; gift card must cover
+            the total
+      modify_pending_order_items:
+        rw: write
+        irreversible: true
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - order_id
+        - item_ids
+        - new_item_ids
+        - payment_method_id
+        must_ask:
+        - field: order_id
+          arg: order_id
+          source: user_or_tool
+        - field: items_to_modify
+          arg: item_ids
+          source: user
+        - field: new_item_options
+          arg: new_item_ids
+          source: user_choice
+          constraint: same product, different option, available
+        - field: payment_method_for_difference
+          arg: payment_method_id
+          source: user_choice
+          constraint: gift card must cover the price difference
+        - field: all_items_collected_reminder
+          arg: null
+          source: user
+          constraint: remind the customer to confirm they have provided all the items
+            they want to modify
+      modify_user_address:
+        rw: write
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - user_id
+        - address1
+        - address2
+        - city
+        - state
+        - country
+        - zip
+        must_ask:
+        - field: new_address
+          arg: address1,address2,city,state,country,zip
+          source: user
+      return_delivered_order_items:
+        rw: write
+        irreversible: true
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - order_id
+        - item_ids
+        - payment_method_id
+        must_ask:
+        - field: order_id
+          arg: order_id
+          source: user_or_tool
+        - field: items_to_return
+          arg: item_ids
+          source: user
+        - field: refund_payment_method
+          arg: payment_method_id
+          source: user_choice
+          constraint: original payment method or an existing gift card
+      exchange_delivered_order_items:
+        rw: write
+        irreversible: true
+        ends_episode: false
+        requires_confirmation: explicit
+        args:
+        - order_id
+        - item_ids
+        - new_item_ids
+        - payment_method_id
+        must_ask:
+        - field: order_id
+          arg: order_id
+          source: user_or_tool
+        - field: items_to_exchange
+          arg: item_ids
+          source: user
+        - field: new_item_options
+          arg: new_item_ids
+          source: user_choice
+          constraint: same product, different option, available
+        - field: payment_method_for_difference
+          arg: payment_method_id
+          source: user_choice
+          constraint: gift card must cover the price difference
+        - field: all_items_collected_reminder
+          arg: null
+          source: user
+          constraint: remind the customer to confirm they have provided all items
+            to be exchanged
+      transfer_to_human_agents:
+        rw: write
+        irreversible: false
+        ends_episode: true
+        requires_confirmation: none
+        args:
+        - summary
+      find_user_id_by_email:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - email
+        must_ask:
+        - field: email
+          arg: email
+          source: user
+      find_user_id_by_name_zip:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - first_name
+        - last_name
+        - zip
+        must_ask:
+        - field: name_and_zip
+          arg: first_name,last_name,zip
+          source: user
+      get_order_details:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - order_id
+      get_product_details:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - product_id
+      get_item_details:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - item_id
+      get_user_details:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - user_id
+      list_all_product_types:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args: []
+      calculate:
+        rw: read
+        irreversible: false
+        ends_episode: false
+        requires_confirmation: none
+        args:
+        - expression
+tools:
+  book_reservation:
+    rw: write
+    irreversible: true
+    ends_episode: false
+  update_reservation_flights:
+    rw: write
+    irreversible: false
+    ends_episode: false
+  update_reservation_baggages:
+    rw: write
+    irreversible: true
+    ends_episode: false
+  update_reservation_passengers:
+    rw: write
+    irreversible: false
+    ends_episode: false
+  cancel_reservation:
+    rw: write
+    irreversible: true
+    ends_episode: false
+  send_certificate:
+    rw: write
+    irreversible: true
+    ends_episode: false
+  transfer_to_human_agents:
+    rw: write
+    irreversible: false
+    ends_episode: true
+  get_user_details:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  get_reservation_details:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  list_all_airports:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  search_direct_flight:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  search_onestop_flight:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  get_flight_status:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  calculate:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  cancel_pending_order:
+    rw: write
+    irreversible: true
+    ends_episode: false
+  modify_pending_order_address:
+    rw: write
+    irreversible: false
+    ends_episode: false
+  modify_pending_order_payment:
+    rw: write
+    irreversible: false
+    ends_episode: false
+  modify_pending_order_items:
+    rw: write
+    irreversible: true
+    ends_episode: false
+  modify_user_address:
+    rw: write
+    irreversible: false
+    ends_episode: false
+  return_delivered_order_items:
+    rw: write
+    irreversible: true
+    ends_episode: false
+  exchange_delivered_order_items:
+    rw: write
+    irreversible: true
+    ends_episode: false
+  find_user_id_by_email:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  find_user_id_by_name_zip:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  get_order_details:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  get_product_details:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  get_item_details:
+    rw: read
+    irreversible: false
+    ends_episode: false
+  list_all_product_types:
+    rw: read
+    irreversible: false
+    ends_episode: false

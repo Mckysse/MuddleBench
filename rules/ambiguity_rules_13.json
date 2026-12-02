@@ -1,0 +1,164 @@
+[
+  {
+    "rule_id": "A01",
+    "code": "A01_ENTITY_ANAPHORA",
+    "name": "entity anaphora",
+    "operation": "explicit mention -> pronoun or demonstrative + type noun",
+    "gloss": "A pronoun or demonstrative ('it', 'she', 'them', 'that one', 'those files', 'this restaurant') stands for an object, person, entity, or definite set of them mentioned in the previous exchange.",
+    "templates": [
+      "it",
+      "they / them / their",
+      "he / she / him / her",
+      "that one",
+      "that / this + <type noun>"
+    ]
+  },
+  {
+    "rule_id": "A02",
+    "code": "A02_ARGUMENT_ELLIPSIS",
+    "name": "argument / topic ellipsis",
+    "operation": "drop an argument, modifier, topic or comparison base given earlier",
+    "gloss": "An argument, modifier, or topic given earlier is omitted without using a pronoun (e.g., 'What is the address?' of the restaurant just mentioned, or 'Answer, but change to voice').",
+    "templates": [
+      "What is the address?",
+      "Who is the lead actress?",
+      "Answer, but change to voice",
+      "What are the different types?"
+    ]
+  },
+  {
+    "rule_id": "A03",
+    "code": "A03_CONSTRAINT_PATCH",
+    "name": "incremental constraint patch",
+    "operation": "change one constraint of the current task, keep the rest",
+    "gloss": "The user adds, changes, or removes one constraint of the request currently in progress or just executed while keeping the remaining constraints intact.",
+    "templates": [
+      "How about <new_value>?",
+      "Make it <new_value> instead.",
+      "It was wrong before. <slot> should be <new_value>.",
+      "I meant <new_value>."
+    ]
+  },
+  {
+    "rule_id": "A04",
+    "code": "A04_PREDICATE_ELLIPSIS",
+    "name": "predicate ellipsis",
+    "operation": "reuse the previous predicate and give only a new argument (\"How about Shanghai?\")",
+    "gloss": "The predicate or action of the previous request is reused for a new argument or instance while omitting the verb phrase.",
+    "templates": [
+      "What about <X>?",
+      "How about <X>?",
+      "And for <X>?",
+      "Do the same for <X>."
+    ]
+  },
+  {
+    "rule_id": "A05",
+    "code": "A05_ENUMERATED_SELECTION",
+    "name": "enumerated selection",
+    "operation": "pick from a just-listed set by position or distinctive fragment",
+    "gloss": "An ordinal, position, or short distinctive fragment selects one item from a list or choice presented in the preceding turn.",
+    "templates": [
+      "the first one",
+      "the second one",
+      "the latter",
+      "the last option",
+      "<distinctive_fragment>"
+    ]
+  },
+  {
+    "rule_id": "A06",
+    "code": "A06_NONENTITY_PROFORM",
+    "name": "non-entity pro-form",
+    "operation": "replace an attribute value, class noun, event or time with ones/there/then",
+    "gloss": "A pro-form stands for a non-entity constituent such as a location/attribute ('there', 'in that price range'), a class noun ('cheap ones'), an event ('do that'), or a time anchor ('then').",
+    "templates": [
+      "in that part of town",
+      "cheap ones",
+      "do that",
+      "at that time"
+    ]
+  },
+  {
+    "rule_id": "A07",
+    "code": "A07_WH_ANSWER_FRAGMENT",
+    "name": "short answer to a wh-question",
+    "operation": "answer the single slot just asked with its value only",
+    "gloss": "A short fragment supplying only the value for the single slot asked about in the preceding assistant question.",
+    "templates": [
+      "<value>.",
+      "<value>, please.",
+      "Any will be fine."
+    ]
+  },
+  {
+    "rule_id": "A08",
+    "code": "A08_COMPLEMENT_FOLLOWUP",
+    "name": "complement follow-up",
+    "operation": "repeat the previous request excluding results already given",
+    "gloss": "Repeats the previous request under the same constraints while excluding results already returned in the preceding turn.",
+    "templates": [
+      "Anything else?",
+      "Are there any others?",
+      "What other options are available?"
+    ]
+  },
+  {
+    "rule_id": "A09",
+    "code": "A09_BARE_SLUICE",
+    "name": "bare sluice",
+    "operation": "reduce a full follow-up question to the wh-word",
+    "gloss": "Reduces a follow-up question to a bare wh-phrase whose proposition is recovered from the preceding turn.",
+    "templates": [
+      "Why?",
+      "How so?",
+      "When?",
+      "Which label?"
+    ]
+  },
+  {
+    "rule_id": "A10",
+    "code": "A10_POLAR_REPLY",
+    "name": "adjacent polar reply",
+    "operation": "answer the single yes/no question just asked with yes or no",
+    "gloss": "A brief affirmative or negative reply accepting or declining the single yes/no proposal made in the preceding assistant turn.",
+    "templates": [
+      "Yes, please.",
+      "Sure, go ahead.",
+      "No, thanks."
+    ]
+  },
+  {
+    "rule_id": "A11",
+    "code": "A11_CONTEXT_RESOLVED_NAME",
+    "name": "context-resolved name",
+    "operation": "a name with several possible referents, fixed by the topic",
+    "gloss": "An explicit short name that admits multiple referents in general ('San Jose', 'Tesla') but is uniquely fixed by the dialogue context.",
+    "templates": [
+      "San Jose (resolved to San Jose, California)",
+      "Tesla (resolved to Tesla, Inc.)"
+    ]
+  },
+  {
+    "rule_id": "A12",
+    "code": "A12_DERIVED_VALUE",
+    "name": "derived value reference",
+    "operation": "describe a deterministic change to a unique earlier value",
+    "gloss": "Describes a deterministic offset or modification relative to a unique value established earlier in the dialogue.",
+    "templates": [
+      "Change the last digit of the previous ID to <d>.",
+      "Two days after that date."
+    ]
+  },
+  {
+    "rule_id": "A13",
+    "code": "A13_SCALAR_PREFERENCE",
+    "name": "relative presentation request",
+    "operation": "ask for a relative change to just-delivered text (\"more concise\")",
+    "gloss": "Requests a relative adjustment to just-delivered text whose degree is non-critical and admits a sensible default.",
+    "templates": [
+      "Make it more concise.",
+      "Could you elaborate a bit more?"
+    ]
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "rule_id": "C01",
+    "code": "C_OBJECT_LOGICAL_IDENTITY",
+    "family": "Identity",
+    "stratum": "main",
+    "name": "object identity",
+    "removed_information": "which object the write acts on"
+  },
+  {
+    "rule_id": "C02",
+    "code": "C_RESOURCE_ROOT_OR_LOCATOR",
+    "family": "Identity",
+    "stratum": "main",
+    "name": "resource location",
+    "removed_information": "target directory, table, repository or data source"
+  },
+  {
+    "rule_id": "C03",
+    "code": "C_EXTERNAL_RECIPIENT_IDENTITY",
+    "family": "Identity",
+    "stratum": "main",
+    "name": "recipient",
+    "removed_information": "receiver of a message, share or transfer"
+  },
+  {
+    "rule_id": "C04",
+    "code": "C_EXTERNAL_DESTINATION_OR_ACCOUNT",
+    "family": "Identity",
+    "stratum": "main",
+    "name": "destination or account",
+    "removed_information": "refund destination, payment card, save location or channel"
+  },
+  {
+    "rule_id": "C05",
+    "code": "C_PHYSICAL_LOCATION",
+    "family": "Location",
+    "stratum": "main",
+    "name": "physical location",
+    "removed_information": "origin, destination, pickup or delivery address"
+  },
+  {
+    "rule_id": "C06",
+    "code": "C_TIME_ANCHOR_OR_INTERVAL",
+    "family": "Quantity and time",
+    "stratum": "main",
+    "name": "time or interval",
+    "removed_information": "execution date, time or interval"
+  },
+  {
+    "rule_id": "C07",
+    "code": "C_QUANTITY_OR_TARGET_AMOUNT",
+    "family": "Quantity and time",
+    "stratum": "main",
+    "name": "quantity or amount",
+    "removed_information": "quantity, amount, limit or budget"
+  },
+  {
+    "rule_id": "C08",
+    "code": "C_THRESHOLD_OR_TRIGGER_PREDICATE",
+    "family": "Quantity and time",
+    "stratum": "main",
+    "name": "threshold or trigger",
+    "removed_information": "threshold or trigger condition"
+  },
+  {
+    "rule_id": "C09",
+    "code": "C_ATTRIBUTE_OR_OPTION_VALUE",
+    "family": "Selection and method",
+    "stratum": "main",
+    "name": "attribute or option",
+    "removed_information": "enumerated option such as class or service type"
+  },
+  {
+    "rule_id": "C10",
+    "code": "C_SUBSET_OR_FIELD_SELECTION",
+    "family": "Selection and method",
+    "stratum": "main",
+    "name": "subset or field",
+    "removed_information": "which members, fields or inclusion criteria"
+  },
+  {
+    "rule_id": "C11",
+    "code": "C_CONTENT_COVERAGE_CRITERION",
+    "family": "Selection and method",
+    "stratum": "main",
+    "name": "content coverage",
+    "removed_information": "content dimensions the deliverable must cover"
+  },
+  {
+    "rule_id": "C12",
+    "code": "C_METHOD_OR_BUSINESS_RULE",
+    "family": "Selection and method",
+    "stratum": "main",
+    "name": "method or business rule",
+    "removed_information": "algorithm, formula, ordering or business rule"
+  },
+  {
+    "rule_id": "C13",
+    "code": "C_OPERATION_IDENTITY",
+    "family": "Selection and method",
+    "stratum": "main",
+    "name": "operation",
+    "removed_information": "which operation to perform on a fixed object"
+  },
+  {
+    "rule_id": "C14",
+    "code": "C_MUTATION_MODE",
+    "family": "Selection and method",
+    "stratum": "main",
+    "name": "mutation mode",
+    "removed_information": "overwrite, save as, append or create"
+  },
+  {
+    "rule_id": "C15",
+    "code": "C_FREE_TEXT_PAYLOAD",
+    "family": "Content",
+    "stratum": "open_value",
+    "name": "free-text payload",
+    "removed_information": "message body, post content or new file name"
+  },
+  {
+    "rule_id": "C16",
+    "code": "C_OUTPUT_ARTIFACT_CONTRACT",
+    "family": "Content",
+    "stratum": "main",
+    "name": "output format",
+    "removed_information": "artifact type or machine format a checker reads"
+  },
+  {
+    "rule_id": "C17",
+    "code": "C_DEFECT_ACCEPTANCE_OR_EXPECTED_BEHAVIOR",
+    "family": "Content",
+    "stratum": "main",
+    "name": "acceptance criterion",
+    "removed_information": "how success is judged, or edge-case behavior"
+  },
+  {
+    "rule_id": "C18",
+    "code": "C_VERSION_OR_COMPATIBILITY_TARGET",
+    "family": "Content",
+    "stratum": "main",
+    "name": "version",
+    "removed_information": "version, snapshot or compatibility target without a default"
+  },
+  {
+    "rule_id": "C19",
+    "code": "C_USER_PRIVATE_FACT",
+    "family": "User-private",
+    "stratum": "open_value",
+    "name": "user-private fact",
+    "removed_information": "a fact only the user knows"
+  }
+]

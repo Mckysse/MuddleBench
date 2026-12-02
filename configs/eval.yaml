@@ -1,0 +1,30 @@
+dataset:
+  data_dir: data/main_1929
+  split: test
+  routes:
+    - route_1
+    - route_2
+    - bfcl
+    - tau2
+
+execution:
+  seeds: [0]
+  readonly_budget_k: 5
+  workers: 16
+  use_cache: true
+  simulator_model: simulator-llm
+  tau2_nl_judge_model: simulator-llm
+
+judge:
+  mode: single
+  single_model: judge-primary-1
+  panel:
+    primary:
+      - judge-primary-1
+      - judge-primary-2
+    arbiter: judge-arbiter
+
+analysis:
+  bootstrap_reps: 1000
+  bootstrap_seed: 20260929
+  no_commit_as_error: true

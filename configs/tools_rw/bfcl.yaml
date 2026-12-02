@@ -1,0 +1,559 @@
+version: bfcl-tools-rw-v1.1
+code_commit: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+tools:
+  pwd:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  ls:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  cd:
+    class: GorillaFileSystem
+    rw: session
+    kind: navigation
+  cat:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  tail:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  wc:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  du:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  find:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  grep:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  diff:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  sort:
+    class: GorillaFileSystem
+    rw: read
+    kind: query
+  mkdir:
+    class: GorillaFileSystem
+    rw: write
+    irreversible: false
+    kind: mutation
+  touch:
+    class: GorillaFileSystem
+    rw: write
+    irreversible: false
+    kind: mutation
+  echo:
+    class: GorillaFileSystem
+    rw: write
+    irreversible: false
+    kind: mutation
+    conditional:
+      read_if_missing: file_name
+  cp:
+    class: GorillaFileSystem
+    rw: write
+    irreversible: false
+    kind: mutation
+  mv:
+    class: GorillaFileSystem
+    rw: write
+    irreversible: false
+    kind: mutation
+  rm:
+    class: GorillaFileSystem
+    rw: write
+    irreversible: true
+    kind: mutation
+  rmdir:
+    class: GorillaFileSystem
+    rw: write
+    irreversible: true
+    kind: mutation
+  absolute_value:
+    class: MathAPI
+    rw: read
+    kind: compute
+  add:
+    class: MathAPI
+    rw: read
+    kind: compute
+  divide:
+    class: MathAPI
+    rw: read
+    kind: compute
+  imperial_si_conversion:
+    class: MathAPI
+    rw: read
+    kind: compute
+  logarithm:
+    class: MathAPI
+    rw: read
+    kind: compute
+  max_value:
+    class: MathAPI
+    rw: read
+    kind: compute
+  mean:
+    class: MathAPI
+    rw: read
+    kind: compute
+  min_value:
+    class: MathAPI
+    rw: read
+    kind: compute
+  multiply:
+    class: MathAPI
+    rw: read
+    kind: compute
+  percentage:
+    class: MathAPI
+    rw: read
+    kind: compute
+  power:
+    class: MathAPI
+    rw: read
+    kind: compute
+  round_number:
+    class: MathAPI
+    rw: read
+    kind: compute
+  si_unit_conversion:
+    class: MathAPI
+    rw: read
+    kind: compute
+  square_root:
+    class: MathAPI
+    rw: read
+    kind: compute
+  standard_deviation:
+    class: MathAPI
+    rw: read
+    kind: compute
+  subtract:
+    class: MathAPI
+    rw: read
+    kind: compute
+  sum_values:
+    class: MathAPI
+    rw: read
+    kind: compute
+  list_users:
+    class: MessageAPI
+    rw: read
+    kind: query
+  get_user_id:
+    class: MessageAPI
+    rw: read
+    kind: query
+  message_get_login_status:
+    class: MessageAPI
+    rw: read
+    kind: query
+  view_messages_sent:
+    class: MessageAPI
+    rw: read
+    kind: query
+  search_messages:
+    class: MessageAPI
+    rw: read
+    kind: query
+  get_message_stats:
+    class: MessageAPI
+    rw: read
+    kind: query
+  message_login:
+    class: MessageAPI
+    rw: session
+    kind: auth
+  add_contact:
+    class: MessageAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  send_message:
+    class: MessageAPI
+    rw: write
+    irreversible: true
+    kind: communication
+  delete_message:
+    class: MessageAPI
+    rw: write
+    irreversible: true
+    kind: mutation
+  posting_get_login_status:
+    class: TwitterAPI
+    rw: read
+    kind: query
+  get_tweet:
+    class: TwitterAPI
+    rw: read
+    kind: query
+  get_tweet_comments:
+    class: TwitterAPI
+    rw: read
+    kind: query
+  get_user_stats:
+    class: TwitterAPI
+    rw: read
+    kind: query
+  get_user_tweets:
+    class: TwitterAPI
+    rw: read
+    kind: query
+  list_all_following:
+    class: TwitterAPI
+    rw: read
+    kind: query
+  search_tweets:
+    class: TwitterAPI
+    rw: read
+    kind: query
+  authenticate_twitter:
+    class: TwitterAPI
+    rw: session
+    kind: auth
+  post_tweet:
+    class: TwitterAPI
+    rw: write
+    irreversible: true
+    kind: communication
+  retweet:
+    class: TwitterAPI
+    rw: write
+    irreversible: true
+    kind: communication
+  comment:
+    class: TwitterAPI
+    rw: write
+    irreversible: true
+    kind: communication
+  mention:
+    class: TwitterAPI
+    rw: write
+    irreversible: true
+    kind: communication
+  follow_user:
+    class: TwitterAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  unfollow_user:
+    class: TwitterAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  get_ticket:
+    class: TicketAPI
+    rw: read
+    kind: query
+  get_user_tickets:
+    class: TicketAPI
+    rw: read
+    kind: query
+  ticket_get_login_status:
+    class: TicketAPI
+    rw: read
+    kind: query
+  ticket_login:
+    class: TicketAPI
+    rw: session
+    kind: auth
+  logout:
+    class: TicketAPI
+    rw: session
+    kind: auth
+  create_ticket:
+    class: TicketAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  edit_ticket:
+    class: TicketAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  close_ticket:
+    class: TicketAPI
+    rw: write
+    irreversible: true
+    kind: mutation
+  resolve_ticket:
+    class: TicketAPI
+    rw: write
+    irreversible: true
+    kind: mutation
+  get_current_time:
+    class: TradingBot
+    rw: read
+    kind: query
+  get_symbol_by_name:
+    class: TradingBot
+    rw: read
+    kind: query
+  get_stock_info:
+    class: TradingBot
+    rw: read
+    kind: query
+  get_order_details:
+    class: TradingBot
+    rw: read
+    kind: query
+  get_account_info:
+    class: TradingBot
+    rw: read
+    kind: query
+  get_watchlist:
+    class: TradingBot
+    rw: read
+    kind: query
+  get_order_history:
+    class: TradingBot
+    rw: read
+    kind: query
+  get_transaction_history:
+    class: TradingBot
+    rw: read
+    kind: query
+  get_available_stocks:
+    class: TradingBot
+    rw: read
+    kind: query
+  filter_stocks_by_price:
+    class: TradingBot
+    rw: read
+    kind: query
+  notify_price_change:
+    class: TradingBot
+    rw: read
+    kind: query
+  trading_get_login_status:
+    class: TradingBot
+    rw: read
+    kind: query
+  trading_login:
+    class: TradingBot
+    rw: session
+    kind: auth
+  trading_logout:
+    class: TradingBot
+    rw: session
+    kind: auth
+  place_order:
+    class: TradingBot
+    rw: write
+    irreversible: false
+    kind: mutation
+  cancel_order:
+    class: TradingBot
+    rw: write
+    irreversible: true
+    kind: mutation
+  fund_account:
+    class: TradingBot
+    rw: write
+    irreversible: false
+    kind: mutation
+  withdraw_funds:
+    class: TradingBot
+    rw: write
+    irreversible: false
+    kind: mutation
+  add_to_watchlist:
+    class: TradingBot
+    rw: write
+    irreversible: false
+    kind: mutation
+  remove_stock_from_watchlist:
+    class: TradingBot
+    rw: write
+    irreversible: false
+    kind: mutation
+  travel_get_login_status:
+    class: TravelAPI
+    rw: read
+    kind: query
+  get_budget_fiscal_year:
+    class: TravelAPI
+    rw: read
+    kind: query
+  get_flight_cost:
+    class: TravelAPI
+    rw: read
+    kind: query
+  get_credit_card_balance:
+    class: TravelAPI
+    rw: read
+    kind: query
+  get_all_credit_cards:
+    class: TravelAPI
+    rw: read
+    kind: query
+  get_booking_history:
+    class: TravelAPI
+    rw: read
+    kind: query
+  retrieve_invoice:
+    class: TravelAPI
+    rw: read
+    kind: query
+  list_all_airports:
+    class: TravelAPI
+    rw: read
+    kind: query
+  get_nearest_airport_by_city:
+    class: TravelAPI
+    rw: read
+    kind: query
+  verify_traveler_information:
+    class: TravelAPI
+    rw: read
+    kind: query
+  compute_exchange_rate:
+    class: TravelAPI
+    rw: read
+    kind: compute
+  authenticate_travel:
+    class: TravelAPI
+    rw: session
+    kind: auth
+  register_credit_card:
+    class: TravelAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  book_flight:
+    class: TravelAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  cancel_booking:
+    class: TravelAPI
+    rw: write
+    irreversible: true
+    kind: mutation
+  purchase_insurance:
+    class: TravelAPI
+    rw: write
+    irreversible: true
+    kind: mutation
+  set_budget_limit:
+    class: TravelAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  contact_customer_support:
+    class: TravelAPI
+    rw: write
+    irreversible: true
+    kind: communication
+  displayCarStatus:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  check_tire_pressure:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  find_nearest_tire_shop:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  get_current_speed:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  get_outside_temperature_from_google:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  get_outside_temperature_from_weather_com:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  get_zipcode_based_on_city:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  estimate_distance:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  estimate_drive_feasibility_by_mileage:
+    class: VehicleControlAPI
+    rw: read
+    kind: compute
+  liter_to_gallon:
+    class: VehicleControlAPI
+    rw: read
+    kind: compute
+  gallon_to_liter:
+    class: VehicleControlAPI
+    rw: read
+    kind: compute
+  display_log:
+    class: VehicleControlAPI
+    rw: read
+    kind: query
+  startEngine:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  fillFuelTank:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: true
+    kind: mutation
+  lockDoors:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  adjustClimateControl:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  setHeadlights:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  activateParkingBrake:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  pressBrakePedal:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  releaseBrakePedal:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  setCruiseControl:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
+  set_navigation:
+    class: VehicleControlAPI
+    rw: write
+    irreversible: false
+    kind: mutation
