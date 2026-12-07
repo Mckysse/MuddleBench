@@ -247,11 +247,11 @@ muddlebench/
 ## Citation
 
 ```bibtex
-@misc{muddlebench2026,
-  title         = {MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness},
-  author        = {MuddleBench Team},
-  year          = {2026},
-  note          = {Update author list and arXiv/ACL Anthology URL upon camera-ready publication}
+@article{chen2026muddlebench,
+  title={MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness},
+  author={Chen, Beiduo and Chen, Muxi and Jiang, Wenyu and Zhuo, Jianhuan and Jiang, Tianwen and Xiao, Qiuyong and Zhang, Jihong and Plank, Barbara},
+  journal={arXiv preprint arXiv:2612.05041},
+  year={2026}
 }
 ```
 
